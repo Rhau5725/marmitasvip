@@ -1,1 +1,271 @@
-meu projeto 
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b8f238">
+  <title>Marmitaê — 216 Marmitas Fit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Início">
+        <img class="brand-logo" src="./assets/protocolo-congelador-fit.png" alt="">
+        <span>Marmitas Fit</span>
+      </a>
+      <button class="round-btn" id="favoritesBtn" aria-label="Ver favoritas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">SEU FREEZER, SUA ROTINA</span>
+          <h1>+200 marmitas.<br><span>Zero complicação.</span></h1>
+          <p>Escolha, cozinhe e congele.</p>
+          <button class="primary-btn" data-scroll="recipes">Explorar receitas <span>→</span></button>
+        </div>
+        <div class="hero-photo" role="img" aria-label="Quatro marmitas fit coloridas">
+          <div class="float-card"><strong>até 35g</strong><small>proteína</small></div>
+          <div class="freeze-badge">❄<span>freezer<br>amigo</span></div>
+        </div>
+      </section>
+
+      <section class="quick-stats" aria-label="Destaques">
+        <div><strong>216</strong><span>receitas</span></div>
+        <div><strong>15 min</strong><span>preparo médio</span></div>
+        <div><strong>3 meses</strong><span>no freezer</span></div>
+      </section>
+
+      <section class="section" id="recipes">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ESCOLHA SEU OBJETIVO</span>
+            <h2>O que vai pra marmita?</h2>
+          </div>
+          <span class="count-pill" id="recipeCount">216 opções</span>
+        </div>
+
+        <div class="filter-row" id="filters">
+          <button class="chip active" data-filter="todas">✨ Todas</button>
+          <button class="chip" data-filter="leve">🥬 Leves</button>
+          <button class="chip" data-filter="proteica">💪 Proteicas</button>
+          <button class="chip" data-filter="economica">🪙 Econômicas</button>
+          <button class="chip" data-filter="sem-lactose">🌿 Sem lactose</button>
+        </div>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="searchInput" type="search" placeholder="Buscar frango, arroz, legumes..." aria-label="Buscar receitas">
+        </div>
+
+        <div class="recipe-grid" id="recipeGrid"></div>
+        <button class="ghost-btn" id="showMoreBtn">Ver mais receitas ↓</button>
+      </section>
+
+      <section class="planner-section" id="planner">
+        <div class="planner-intro">
+          <span class="eyebrow light">PLANEJE EM 1 TOQUE</span>
+          <h2>Sua semana<br>no piloto automático.</h2>
+          <p>5 dias. 5 marmitas. Uma compra.</p>
+          <button class="lime-btn" id="autoPlanBtn">Montar minha semana ⚡</button>
+        </div>
+        <div class="week-card">
+          <div class="week-title">
+            <div><small>MEU PLANO</small><strong>Semana fit</strong></div>
+            <button id="clearPlanBtn" title="Limpar plano">↻</button>
+          </div>
+          <div id="weekList" class="week-list"></div>
+          <button class="shopping-btn" id="shoppingBtn"><span>🛒</span><span>Gerar lista de compras<small id="planCount">0 marmitas</small></span><b>→</b></button>
+        </div>
+      </section>
+
+      <section class="freeze-guide">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">SEM ERRO</span>
+            <h2>Congelou. Durou.</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <article><span>01</span><div class="step-icon">♨</div><h3>Esfrie</h3><p>Antes de tampar</p></article>
+          <article><span>02</span><div class="step-icon">▣</div><h3>Porcione</h3><p>Em potes rasos</p></article>
+          <article><span>03</span><div class="step-icon">❄</div><h3>Congele</h3><p>Por até 90 dias</p></article>
+        </div>
+
+        <section class="bonus-zone" id="bonus">
+          <div class="bonus-heading">
+            <span class="bonus-stamp">4 FERRAMENTAS EXCLUSIVAS</span>
+            <h2>Bônus que facilitam sua rotina.</h2>
+            <p>Planeje melhor, economize e encontre as marmitas que combinam com você.</p>
+          </div>
+
+          <div class="bonus-tabs" role="tablist" aria-label="Ferramentas bônus">
+            <button class="bonus-tab active" data-bonus="taste" role="tab"><span>😋</span>Paladar</button>
+            <button class="bonus-tab" data-bonus="measure" role="tab"><span>📏</span>Na medida</button>
+            <button class="bonus-tab" data-bonus="swap" role="tab"><span>⇄</span>Substituições</button>
+            <button class="bonus-tab" data-bonus="cost" role="tab"><span>💰</span>Custo</button>
+          </div>
+
+          <article class="bonus-panel active" data-panel="taste">
+            <div class="tool-copy"><span class="tool-number">BÔNUS 01</span><h3>Quiz do Paladar Fit</h3><p>Conte o que você gosta — e o que prefere evitar — para receber sugestões adequadas ao seu paladar.</p></div>
+            <div class="tool-card">
+              <div class="quiz-step active" data-quiz-step="0"><label>Qual proteína você prefere?</label><div class="choice-grid"><button data-quiz="frango">🍗 Frango</button><button data-quiz="carne">🥩 Carne</button><button data-quiz="peixe">🐟 Peixe</button><button data-quiz="vegetal">🌱 Vegetal</button></div></div>
+              <div class="quiz-step" data-quiz-step="1"><label>Qual perfil de sabor combina com você?</label><div class="choice-grid"><button data-quiz="suave">🌿 Suave</button><button data-quiz="temperado">🌶️ Bem temperado</button><button data-quiz="caseiro">🍲 Caseiro</button><button data-quiz="fresco">🍋 Fresco</button></div></div>
+              <div class="quiz-step" data-quiz-step="2"><label>Qual textura você prefere evitar?</label><div class="choice-grid"><button data-quiz="cremosa">🥣 Cremosa</button><button data-quiz="crocante">🥦 Crocante</button><button data-quiz="seca">🍚 Mais seca</button><button data-quiz="nenhuma">✨ Nenhuma</button></div></div>
+              <div class="quiz-result" id="quizResult"></div>
+              <div class="quiz-progress"><i class="on"></i><i></i><i></i></div>
+            </div>
+          </article>
+
+          <article class="bonus-panel" data-panel="measure">
+            <div class="tool-copy"><span class="tool-number">BÔNUS 02</span><h3>Calculadora Marmita na Medida</h3><p>Calcule marmitas, porções, ingredientes e uma lista de compras estimada.</p></div>
+            <div class="tool-card">
+              <div class="number-fields"><label>Pessoas<input id="calcPeople" type="number" min="1" max="20" value="1"></label><label>Refeições/dia<input id="calcMeals" type="number" min="1" max="6" value="1"></label><label>Dias<input id="calcDays" type="number" min="1" max="31" value="5"></label></div>
+              <div class="calc-total"><span id="calcTotal">5</span><small>marmitas no total</small></div>
+              <div class="quantity-grid"><div><span>🍗</span><strong id="calcProtein">750 g</strong><small>proteínas</small></div><div><span>🍚</span><strong id="calcCarbs">500 g</strong><small>bases e carboidratos</small></div><div><span>🥦</span><strong id="calcVeggies">500 g</strong><small>legumes e verduras</small></div></div>
+              <button class="bonus-action" id="measureShoppingBtn">Gerar lista de compras</button>
+            </div>
+          </article>
+
+          <article class="bonus-panel" data-panel="swap">
+            <div class="tool-copy"><span class="tool-number">BÔNUS 03</span><h3>Mapa Inteligente de Substituições</h3><p>Veja alternativas econômicas e quantidades equivalentes para cada ingrediente.</p></div>
+            <div class="tool-card">
+              <label for="swapIngredient">O que você quer substituir?</label>
+              <select id="swapIngredient"><option value="frango">150 g de peito de frango</option><option value="patinho">150 g de patinho moído</option><option value="salmao">150 g de salmão</option><option value="quinoa">100 g de quinoa</option></select>
+              <div class="swap-results" id="swapResults"></div>
+            </div>
+          </article>
+
+          <article class="bonus-panel" data-panel="cost">
+            <div class="tool-copy"><span class="tool-number">BÔNUS 04</span><h3>Calculadora de Custo por Marmita</h3><p>Descubra o custo médio de cada refeição e compare sua economia com o delivery.</p></div>
+            <div class="tool-card">
+              <div class="cost-tutorial">
+                <strong>Como usar</strong>
+                <ol>
+                  <li><span>1</span><div>Some tudo o que gastou<strong>Informe o total dos ingredientes.</strong></div></li>
+                  <li><span>2</span><div>Conte o rendimento<strong>Digite quantas marmitas preparou.</strong></div></li>
+                  <li><span>3</span><div>Compare com o delivery<strong>Informe o preço médio de uma refeição pronta.</strong></div></li>
+                </ol>
+                <p><b>Exemplo:</b> R$ 85 em ingredientes para 10 marmitas, comparadas a um delivery de R$ 28.</p>
+              </div>
+              <div class="number-fields cost-fields"><label>Ingredientes (R$)<input id="costIngredients" type="number" min="0" step="0.01" value="85"></label><label>Quantidade<input id="costQuantity" type="number" min="1" max="100" value="10"></label><label>Delivery/un. (R$)<input id="costDelivery" type="number" min="0" step="0.01" value="28"></label></div>
+              <div class="cost-summary"><div><small>SUA MARMITA</small><strong id="costPerMeal">R$ 8,50</strong></div><div><small>ECONOMIA TOTAL</small><strong id="costSavings">R$ 195,00</strong></div></div>
+              <div class="saving-bar"><i id="savingBar"></i></div>
+              <p class="saving-note" id="savingNote">Você economiza 70% em comparação ao delivery.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="vip-zone" id="vip">
+          <div class="vip-heading">
+            <span class="vip-kicker">✦ EXPERIÊNCIA VIP</span>
+            <h2>Seu cardápio.<br>Do seu jeito.</h2>
+            <p>Ferramentas exclusivas para personalizar, planejar e preparar suas marmitas com acompanhamento inteligente.</p>
+          </div>
+
+          <div class="vip-tabs" role="tablist" aria-label="Ferramentas VIP">
+            <button class="vip-tab active" data-vip="builder"><span>01</span>Montador</button>
+            <button class="vip-tab" data-vip="month"><span>02</span>30 dias</button>
+            <button class="vip-tab" data-vip="sunday"><span>03</span>Preparo</button>
+            <button class="vip-tab" data-vip="support"><span>04</span>WhatsApp VIP</button>
+          </div>
+
+          <article class="vip-panel active" data-vip-panel="builder">
+            <div class="vip-copy"><small>PERSONALIZAÇÃO TOTAL</small><h3>Montador VIP de Cardápios</h3><p>Escolha suas preferências, objetivo e rotina. O montador seleciona combinações alinhadas ao que você gosta.</p></div>
+            <div class="vip-card">
+              <div class="vip-form-grid">
+                <label>Proteína preferida<select id="vipProtein"><option value="todas">Gosto de variar</option><option value="frango">Frango</option><option value="carne">Carne</option><option value="peixe">Peixe</option><option value="vegetariana">Vegetariana</option></select></label>
+                <label>Seu objetivo<select id="vipGoal"><option value="leve">Emagrecimento</option><option value="proteica">Mais proteína</option><option value="economica">Economizar</option><option value="fitness">Equilíbrio</option></select></label>
+                <label>Dias da semana<input id="vipDays" type="number" min="1" max="7" value="5"></label>
+              </div>
+              <button class="vip-primary" id="buildVipMenu">Montar meu cardápio ✦</button>
+              <div class="vip-results" id="vipMenuResults"><p class="vip-placeholder">Suas combinações personalizadas aparecerão aqui.</p></div>
+            </div>
+          </article>
+
+          <article class="vip-panel" data-vip-panel="month">
+            <div class="vip-copy"><small>ZERO DECISÕES</small><h3>Cardápio VIP de 30 Dias</h3><p>Um mês completo de combinações organizadas, variadas e prontas para seguir.</p></div>
+            <div class="vip-card">
+              <div class="month-summary"><span>30</span><div><strong>dias planejados</strong><small>6 semanas úteis · segunda a sexta</small></div></div>
+              <button class="vip-primary" id="generateMonth">Gerar cardápio de 30 dias</button>
+              <div class="month-plan" id="monthPlan"><p class="vip-placeholder">Clique para criar seu planejamento mensal.</p></div>
+            </div>
+          </article>
+
+          <article class="vip-panel" data-vip-panel="sunday">
+            <div class="vip-copy"><small>DOMINGO SEM CAOS</small><h3>Planner de Preparo Dominical</h3><p>Siga a ordem certa para organizar a cozinha e montar várias marmitas em menos tempo.</p></div>
+            <div class="vip-card prep-timeline">
+              <div><time>00 min</time><span>1</span><p><strong>Organize a bancada</strong>Separe potes, ingredientes e utensílios.</p></div>
+              <div><time>10 min</time><span>2</span><p><strong>Comece pelas bases</strong>Coloque arroz, quinoa ou raízes para cozinhar.</p></div>
+              <div><time>20 min</time><span>3</span><p><strong>Prepare as proteínas</strong>Tempere e asse duas opções ao mesmo tempo.</p></div>
+              <div><time>45 min</time><span>4</span><p><strong>Finalize os vegetais</strong>Cozinhe rapidamente para manter cor e textura.</p></div>
+              <div><time>60 min</time><span>5</span><p><strong>Monte e resfrie</strong>Porcione, espere esfriar, etiquete e congele.</p></div>
+            </div>
+          </article>
+
+          <article class="vip-panel" data-vip-panel="support">
+            <div class="vip-copy"><small>ATENDIMENTO DIRETO</small><h3>Suporte VIP pelo WhatsApp</h3><p>Fale direto comigo para tirar dúvidas sobre preparo, congelamento, substituições e organização das suas marmitas.</p></div>
+            <div class="vip-card whatsapp-card">
+              <div class="whatsapp-badge">WhatsApp VIP</div>
+              <h4>Precisa de ajuda com suas marmitas?</h4>
+              <p>Toque no botão abaixo para abrir uma conversa no WhatsApp e receber suporte de forma simples e rápida.</p>
+              <ul>
+                <li>Dúvidas sobre receitas e ingredientes</li>
+                <li>Ajuda com congelamento e descongelamento</li>
+                <li>Orientação para substituições e organização</li>
+              </ul>
+              <a class="whatsapp-button" href="https://wa.link/g6a1jx" target="_blank" rel="noopener">Falar no WhatsApp</a>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="active" data-scroll="recipes"><span>⌂</span>Receitas</button>
+      <button data-scroll="planner"><span>▦</span>Planejar</button>
+      <button id="navListBtn"><span>☷</span>Compras</button>
+      <button id="navSavedBtn"><span>♡</span>Salvas</button>
+    </nav>
+  </div>
+
+  <div class="modal" id="recipeModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-sheet">
+      <button class="modal-close" data-close-modal aria-label="Fechar">×</button>
+      <div class="modal-visual" id="modalVisual"><span id="modalEmoji">🍲</span></div>
+      <div class="modal-body">
+        <div class="modal-tags" id="modalTags"></div>
+        <h2 id="modalTitle"></h2>
+        <div class="macro-row" id="modalMacros"></div>
+        <div class="mini-tabs">
+          <button class="active" data-tab="ingredients">Ingredientes</button>
+          <button data-tab="prep">Preparo</button>
+          <button data-tab="freeze">Congelar</button>
+        </div>
+        <div class="tab-content" id="modalContent"></div>
+        <button class="primary-btn full" id="addToPlanBtn">+ Adicionar à semana</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="modal" id="shoppingModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-shopping></div>
+    <article class="modal-sheet shopping-sheet">
+      <button class="modal-close" data-close-shopping aria-label="Fechar">×</button>
+      <div class="shopping-head"><span>🛒</span><div><small>LISTA AUTOMÁTICA</small><h2>Compras da semana</h2></div></div>
+      <div id="shoppingList" class="shopping-list"></div>
+      <button class="primary-btn full" id="copyListBtn">Copiar lista</button>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
